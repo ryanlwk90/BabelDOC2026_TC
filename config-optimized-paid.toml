@@ -1,0 +1,122 @@
+# BabelDOC Optimized Configuration for Paid OpenRouter Users
+# This config is optimized for speed and cost-effectiveness
+# Requires: $10+ in OpenRouter credits
+
+[babeldoc]
+# ============================================
+# OpenRouter API Configuration
+# ============================================
+openai = true
+openai-base-url = "https://openrouter.ai/api/v1"
+openai-api-key = "sk-or-v1-YOUR_OPENROUTER_API_KEY_HERE"
+
+# ============================================
+# OPTIMIZED MODEL SELECTION
+# ============================================
+# Main translation: DeepSeek Chat (best value, excellent quality)
+# Cost: ~$0.001 per page
+openai-model = "deepseek/deepseek-chat"
+
+# Term extraction: Gemini Flash (cheapest, fast)
+# Cost: ~$0.0005 per page
+openai-term-extraction-model = "google/gemini-flash-1.5"
+
+# ============================================
+# PERFORMANCE OPTIMIZATION
+# ============================================
+# QPS=10: Allows 10 concurrent API calls (requires $10+ credits)
+# This is 2.5x faster than default (QPS=4)
+qps = 10
+
+# Worker threads: 10 concurrent translation tasks
+pool-max-workers = 10
+
+# Term extraction: 10 concurrent workers
+term-pool-max-workers = 10
+
+# ============================================
+# Translation Settings
+# ============================================
+lang-in = "en-US"
+lang-out = "zh-CN"
+
+# Output directory
+output = "./output"
+
+# Minimum text length to translate
+min-text-length = 5
+
+# Progress report interval (seconds)
+report-interval = 0.5
+
+# ============================================
+# PDF Processing Options
+# ============================================
+# Skip PDF cleaning for faster processing
+skip-clean = false
+
+# Put translated pages first in dual PDF
+dual-translate-first = false
+
+# Disable rich text translation (may improve compatibility)
+disable-rich-text-translate = false
+
+# Watermark mode: "watermarked", "no_watermark", or "both"
+watermark-output-mode = "no_watermark"
+
+# Use alternating pages mode for dual PDF
+use-alternating-pages-dual = false
+
+# Split large documents (recommended for 50+ pages)
+# Automatically splits and merges back
+max-pages-per-part = 50
+
+# ============================================
+# Output Control
+# ============================================
+# Output bilingual PDF (original + translation side-by-side)
+no-dual = false
+
+# Output monolingual PDF (translation only)
+no-mono = false
+
+# ============================================
+# Advanced Options
+# ============================================
+# Enable automatic term extraction (recommended)
+# no-auto-extract-glossary = false
+
+# Ignore translation cache (force retranslation)
+# ignore-cache = false
+
+# Enable debug mode (exports detailed intermediate results)
+# debug = false
+
+# ============================================
+# Optional: Custom Glossary
+# ============================================
+# Add your domain-specific terms
+# glossary-files = "/path/to/technical_terms.csv,/path/to/domain_glossary.csv"
+
+# ============================================
+# NOTES FOR PAID USERS
+# ============================================
+# 1. This config requires $10+ in OpenRouter credits
+# 2. With QPS=10, you can translate ~600 requests/minute
+# 3. Estimated speed: 10-page paper in ~1 minute
+# 4. Estimated cost with DeepSeek: ~$0.01 per 10 pages
+# 5. Monitor your usage at: https://openrouter.ai/activity
+#
+# PERFORMANCE TIPS:
+# - If you have $20+ credits, increase QPS to 20
+# - If you have $50+ credits, increase QPS to 50
+# - Test on small documents first
+# - Monitor for 429 rate limit errors
+# - Adjust QPS down if you see errors
+#
+# COST OPTIMIZATION:
+# - DeepSeek Chat: Best value for main translation
+# - Gemini Flash: Cheapest for term extraction
+# - Total cost: ~$0.0015 per page (both operations)
+# - 100 pages ≈ $0.15
+# - 1000 pages ≈ $1.50

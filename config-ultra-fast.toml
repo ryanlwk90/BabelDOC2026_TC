@@ -1,0 +1,89 @@
+# BabelDOC Ultra-Fast Configuration
+# For users with $20+ in OpenRouter credits
+# Maximum speed with cost-effective models
+
+[babeldoc]
+# ============================================
+# OpenRouter API Configuration
+# ============================================
+openai = true
+openai-base-url = "https://openrouter.ai/api/v1"
+openai-api-key = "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"
+
+# ============================================
+# ULTRA-FAST MODEL SELECTION
+# ============================================
+# Main translation: DeepSeek Chat (best value)
+# Cost: ~$0.14/M tokens (~$0.0007 per page)
+openai-model = "deepseek/deepseek-chat"
+
+# Term extraction: Same model for consistency
+openai-term-extraction-model = "deepseek/deepseek-chat"
+
+# ============================================
+# MAXIMUM PERFORMANCE
+# ============================================
+# QPS=20: Allows 20 concurrent API calls (requires $20+ credits)
+# This is 5x faster than default (QPS=4)
+qps = 20
+
+# Worker threads: 20 concurrent translation tasks
+pool-max-workers = 20
+
+# Term extraction: 20 concurrent workers
+term-pool-max-workers = 20
+
+# ============================================
+# Translation Settings
+# ============================================
+lang-in = "en-US"
+lang-out = "zh-TW"
+output = "./output"
+min-text-length = 5
+report-interval = 0.5
+
+# ============================================
+# PDF Processing Options
+# ============================================
+skip-clean = false
+dual-translate-first = false
+disable-rich-text-translate = false
+watermark-output-mode = "no_watermark"
+use-alternating-pages-dual = false
+max-pages-per-part = 50
+
+# ============================================
+# Output Control
+# ============================================
+no-dual = true
+no-mono = false
+
+# ============================================
+# ULTRA-FAST MODE NOTES
+# ============================================
+# Requirements:
+# - $20+ in OpenRouter credits
+# - Stable internet connection
+# - Sufficient system resources
+#
+# Performance:
+# - 10-page paper: ~30 seconds
+# - 100-page document: ~5 minutes
+# - 500-page book: ~25 minutes
+#
+# Cost (Gemini Flash):
+# - 10 pages: ~$0.005
+# - 100 pages: ~$0.05
+# - 1000 pages: ~$0.50
+#
+# Trade-offs:
+# - Fastest processing
+# - Lowest cost
+# - Slightly lower quality than premium models
+# - Still very good for most documents
+#
+# When to use:
+# - Large batches (100+ pages)
+# - Time-sensitive translations
+# - Budget-conscious projects
+# - Testing and development

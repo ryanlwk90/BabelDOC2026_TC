@@ -1,0 +1,103 @@
+# BabelDOC Configuration Template
+# Copy this file to config.toml and fill in your actual values
+# IMPORTANT: Never commit config.toml with real API keys!
+
+[babeldoc]
+# ============================================
+# OpenRouter API Configuration
+# ============================================
+# Get your API key from: https://openrouter.ai/keys
+openai = true
+openai-base-url = "https://openrouter.ai/api/v1"
+openai-api-key = "sk-or-v1-YOUR_OPENROUTER_API_KEY_HERE"
+
+# Choose your model from: https://openrouter.ai/models
+# 
+# 💰 MOST COST-EFFECTIVE MODELS (Recommended):
+#   - "deepseek/deepseek-chat" (⭐ BEST VALUE: $0.14/M tokens, excellent quality)
+#   - "google/gemini-flash-1.5" (⚡ FASTEST: $0.075/M tokens, very good)
+#   - "qwen/qwen-2.5-72b-instruct" (💎 QUALITY: $0.35/M tokens, high quality)
+#   - "meta-llama/llama-3.1-70b-instruct" (🔥 POPULAR: $0.35/M tokens)
+#
+# 💰💰 BALANCED (Good Quality/Price):
+#   - "openai/gpt-4o-mini" ($0.15/M input, $0.60/M output)
+#   - "anthropic/claude-3-haiku" ($0.25/M input, $1.25/M output)
+#   - "google/gemini-pro-1.5" ($1.25/M input, $5/M output)
+#
+# 💰💰💰 PREMIUM (Best Quality):
+#   - "anthropic/claude-3.5-sonnet" ($3/M input, $15/M output)
+#   - "openai/gpt-4o" ($2.50/M input, $10/M output)
+#
+# Default: DeepSeek Chat (best value for most use cases)
+openai-model = "deepseek/deepseek-chat"
+
+# ============================================
+# Translation Settings
+# ============================================
+lang-in = "en-US"
+lang-out = "zh-CN"
+
+# Queries per second (rate limiting)
+qps = 4
+
+# Output directory for translated PDFs
+output = "./output"
+
+# ============================================
+# PDF Processing Options
+# ============================================
+# Skip PDF cleaning step (may improve compatibility)
+skip-clean = false
+
+# Put translated pages first in dual PDF mode
+dual-translate-first = false
+
+# Disable rich text translation (may improve compatibility)
+disable-rich-text-translate = false
+
+# Watermark output mode: "watermarked", "no_watermark", or "both"
+watermark-output-mode = "watermarked"
+
+# Maximum pages per part for split translation (0 = no splitting)
+# max-pages-per-part = 50
+
+# Use alternating pages mode for dual PDF
+use-alternating-pages-dual = false
+
+# ============================================
+# Advanced Options (Optional)
+# ============================================
+# Use a cheaper model for automatic term extraction
+# openai-term-extraction-model = "openai/gpt-4o-mini"
+# openai-term-extraction-base-url = "https://openrouter.ai/api/v1"
+# openai-term-extraction-api-key = "sk-or-v1-YOUR_KEY_HERE"
+
+# Disable automatic term extraction
+# no-auto-extract-glossary = false
+
+# Custom system prompt
+# custom-system-prompt = "You are a professional translator."
+
+# Minimum text length to translate
+min-text-length = 5
+
+# Enable debug mode
+# debug = false
+
+# Report interval in seconds
+report-interval = 0.5
+
+# ============================================
+# Output Control
+# ============================================
+# Do not output bilingual PDF files
+# no-dual = false
+
+# Do not output monolingual PDF files
+# no-mono = false
+
+# ============================================
+# Glossary (Optional)
+# ============================================
+# Comma-separated paths to glossary CSV files
+# glossary-files = "/path/to/glossary1.csv,/path/to/glossary2.csv"

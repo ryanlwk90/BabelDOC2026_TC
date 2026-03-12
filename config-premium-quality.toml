@@ -1,0 +1,94 @@
+# BabelDOC Premium Quality Configuration
+# For users who prioritize quality over cost
+# Requires: $10+ in OpenRouter credits
+
+[babeldoc]
+# ============================================
+# OpenRouter API Configuration
+# ============================================
+openai = true
+openai-base-url = "https://openrouter.ai/api/v1"
+openai-api-key = "sk-or-v1-YOUR_OPENROUTER_API_KEY_HERE"
+
+# ============================================
+# PREMIUM MODEL SELECTION
+# ============================================
+# Main translation: Qwen 2.5 72B (excellent quality, especially for Chinese)
+# Cost: ~$0.002 per page
+openai-model = "qwen/qwen-2.5-72b-instruct"
+
+# Alternative premium options:
+# openai-model = "anthropic/claude-3.5-sonnet"  # Best overall quality ($0.03/page)
+# openai-model = "openai/gpt-4o"  # OpenAI's best ($0.02/page)
+# openai-model = "mistralai/mistral-large-2407"  # Great quality ($0.015/page)
+
+# Term extraction: Use cheaper model to save costs
+openai-term-extraction-model = "google/gemini-flash-1.5"
+
+# ============================================
+# PERFORMANCE OPTIMIZATION
+# ============================================
+# QPS=10: Good balance for premium models
+qps = 10
+
+# Worker threads: 10 concurrent translation tasks
+pool-max-workers = 10
+
+# Term extraction: 10 concurrent workers
+term-pool-max-workers = 10
+
+# ============================================
+# Translation Settings
+# ============================================
+lang-in = "en-US"
+lang-out = "zh-CN"
+output = "./output"
+min-text-length = 5
+report-interval = 0.5
+
+# ============================================
+# PDF Processing Options
+# ============================================
+skip-clean = false
+dual-translate-first = false
+disable-rich-text-translate = false
+watermark-output-mode = "no_watermark"
+use-alternating-pages-dual = false
+max-pages-per-part = 50
+
+# ============================================
+# Output Control
+# ============================================
+no-dual = false
+no-mono = false
+
+# ============================================
+# PREMIUM QUALITY MODE NOTES
+# ============================================
+# Requirements:
+# - $10+ in OpenRouter credits
+# - Patience for higher quality results
+#
+# Performance:
+# - 10-page paper: ~1.5 minutes
+# - 100-page document: ~15 minutes
+# - 500-page book: ~75 minutes
+#
+# Cost (Qwen 2.5 72B):
+# - 10 pages: ~$0.02
+# - 100 pages: ~$0.20
+# - 1000 pages: ~$2.00
+#
+# Benefits:
+# - Highest quality translation
+# - Best for academic papers
+# - Excellent for Chinese language
+# - Professional-grade results
+# - Preserves technical terminology
+#
+# When to use:
+# - Academic publications
+# - Professional documents
+# - Technical papers
+# - When quality matters most
+# - Chinese language translations

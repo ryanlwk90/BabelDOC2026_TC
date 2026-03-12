@@ -47,3 +47,12 @@ CLAUDE.md
 babeldoc/format/playground
 temp.jpg
 AGENTS.md
+
+# API Keys and Secrets - DO NOT COMMIT
+config.toml
+.env
+*.env
+.env.*
+*secret*
+*credential*
+*_key.txt
